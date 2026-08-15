@@ -1,0 +1,32 @@
+{
+  "tejas.jpeg": {
+    "name": "Tejas Shah",
+    "role": "CEO of Enspirit",
+    "quote": "I styled five outfits before my morning coffee was cold.",
+    "order": 1
+  },
+  "Vamshi Kumar.png": {
+    "name": "Vamshi Kumar",
+    "role": "Vice President of Operations",
+    "quote": "The first try-on tool our customers actually enjoy using.",
+    "order": 2
+  },
+  "Raju TSN.png": {
+    "name": "Satyanarayana Raju T",
+    "role": "Technical Architect",
+    "quote": "The frames tracked my face flawlessly — even in a video call.",
+    "order": 3
+  },
+  "Narsi Reddy.jpeg": {
+    "name": "Narsi Reddy",
+    "role": "Technical Lead",
+    "quote": "It genuinely feels like trying glasses on in a real store.",
+    "order": 4
+  },
+  "Shankar Anand.png": {
+    "name": "Shankar Anand",
+    "role": "Project Lead",
+    "quote": "Our shoppers now browse the full collection in seconds.",
+    "order": 5
+  }
+}

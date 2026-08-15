@@ -1,0 +1,241 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #050505;
+  --color-midnight-soft: #0d0d0d;
+  --color-surface: #171717;
+  --color-royal: #8a6400;
+  --color-royal-deep: #4a3600;
+  --color-electric: #ffb800;
+  --color-gold: #ffd400;
+  --color-gold-bright: #ffe94d;
+  --color-luxe: #d4af37;
+  --color-ice: #fff3c4;
+  --color-ink: #050505;
+  --color-ink-soft: #0d0d0d;
+  --color-champagne: #ffdb4d;
+  --color-silver: #c3c9d9;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+}
+
+:root {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: #f4f2ee;
+  background-color: #050505;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #050505;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(255, 212, 0, 0.35);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #23273d;
+  border-radius: 999px;
+  border: 2px solid #050505;
+}
+
+@layer components {
+  /* Liquid-glass surfaces: a layered vertical gradient (never a flat fill)
+     so light appears to catch the top of the glass, a bright 1px inner rim
+     to sell the "catches the light" edge, a soft dark inset at the base for
+     depth, and a wide, saturated blur underneath. Three weights — .glass
+     (light, for controls/badges/small cards), .glass-deep (heavier, for
+     large panels/sheets), .glass-gold (tinted, for the accent surfaces). */
+  .glass {
+    position: relative;
+    background: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.16),
+      rgba(255, 255, 255, 0.05) 55%,
+      rgba(255, 255, 255, 0.02)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+      0 8px 32px -16px rgba(0, 0, 0, 0.6);
+  }
+
+  .glass-deep {
+    position: relative;
+    background: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.09),
+      rgba(9, 9, 11, 0.6) 45%,
+      rgba(5, 5, 5, 0.72)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(36px) saturate(160%);
+    -webkit-backdrop-filter: blur(36px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+      0 24px 70px -28px rgba(0, 0, 0, 0.85);
+  }
+
+  .glass-gold {
+    position: relative;
+    background: linear-gradient(
+      165deg,
+      rgba(255, 233, 77, 0.22),
+      rgba(255, 212, 0, 0.08) 50%,
+      rgba(138, 100, 0, 0.08)
+    );
+    border: 1px solid rgba(255, 212, 0, 0.3);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 244, 191, 0.45),
+      inset 0 -1px 0 rgba(138, 100, 0, 0.25),
+      0 24px 70px -28px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Specular sheen: a soft diagonal highlight streak layered on top of a
+     glass surface, like light glancing off a curved pane. Opt-in — only
+     apply to prominent surfaces (primary CTAs, the nav bar) so it doesn't
+     get busy on small badges/pills. Needs the host to have overflow-hidden
+     and a border-radius; this only adds the highlight layer. */
+  .glass-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .glass-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.35) 0%,
+      rgba(255, 255, 255, 0) 28%,
+      rgba(255, 255, 255, 0) 72%,
+      rgba(255, 255, 255, 0.12) 100%
+    );
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+  }
+
+  .text-gradient-platinum {
+    background: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.45) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(
+      100deg,
+      #ffe94d 0%,
+      #ffd400 45%,
+      #b98a00 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-aurora {
+    background: linear-gradient(
+      120deg,
+      #ffffff 0%,
+      #fff3c4 40%,
+      #ffd400 70%,
+      #ffdb4d 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .noise {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+    background-size: 160px 160px;
+  }
+
+  /* Skip rendering of sections that are far outside the viewport. The
+     browser lays them out again as soon as they scroll into view, so the
+     visual result is identical — only the work for offscreen paint is gone.
+     Never applied to scroll-linked sections (hero, gallery). */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 60rem;
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
